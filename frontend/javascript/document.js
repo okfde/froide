@@ -4,8 +4,8 @@ import { createAppWithProps } from './lib/vue-helper'
 
 import FileUploader from './components/upload/file-uploader.vue'
 
-function createFileUploader(element) {
-  createAppWithProps(element, FileUploader).mount(element)
+async function createFileUploader(element) {
+  ;(await createAppWithProps(element, FileUploader)).mount(element)
 }
 
 const els = document.querySelectorAll('.document-upload')

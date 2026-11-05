@@ -1,4 +1,6 @@
-import { VueElement, createApp } from 'vue'
+import { type VueElement, createApp } from 'vue'
+import { vuepo } from '@vuepo/core/vite-client'
+import { createVuepo } from '@vuepo/core/vue'
 
 type PropValue = string | boolean | Record<string, unknown> | Array<unknown>
 type Props = Record<string, PropValue>
@@ -77,7 +79,10 @@ function getOtherAttrs(el: HTMLElement): OtherAttrs {
   return other
 }
 
-function createAppWithProps(el: string | HTMLElement, component: VueElement) {
+async function createAppWithProps(
+  el: string | HTMLElement,
+  component: VueElement
+) {
   /*
     Fake VueJS compiler which does only the following:
     - takes class and id attributes and sets them on new element
@@ -102,6 +107,10 @@ function createAppWithProps(el: string | HTMLElement, component: VueElement) {
     ...props,
     ...otherAttrs
   })
+
+  await vuepo.setLocale(document.documentElement.lang)
+
+  app.use(createVuepo, vuepo)
 
   app.provide('django-slots', slotData)
 

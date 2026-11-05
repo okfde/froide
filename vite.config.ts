@@ -1,9 +1,12 @@
 import vue from '@vitejs/plugin-vue'
 import autoprefixer from 'autoprefixer'
 import { resolve } from 'path'
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import devManifest from 'vite-plugin-dev-manifest'
+import gettextPlugin from '@vuepo/core/vite-plugin'
 
+const __dirname = fileURLToPath(new URL('.', import.meta.url))
 const outputDir = resolve(__dirname, 'build')
 
 // https://vitejs.dev/config/
@@ -77,5 +80,5 @@ export default defineConfig({
       plugins: [autoprefixer]
     }
   },
-  plugins: [vue(), devManifest()]
+  plugins: [vue(), devManifest(), gettextPlugin()]
 })

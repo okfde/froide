@@ -3,12 +3,12 @@ import { createAppWithProps } from './lib/vue-helper'
 import MessageRedaction from './components/messageredaction/message-redaction.vue'
 import DescriptionRedaction from './components/messageredaction/description-redaction.vue'
 
-function createMessageRedaction(selector) {
-  createAppWithProps(selector, MessageRedaction).mount(selector)
+async function createMessageRedaction(selector) {
+  ;(await createAppWithProps(selector, MessageRedaction)).mount(selector)
 }
 
-function createDescriptionRedaction(selector) {
-  createAppWithProps(selector, DescriptionRedaction).mount(selector)
+async function createDescriptionRedaction(selector) {
+  ;(await createAppWithProps(selector, DescriptionRedaction)).mount(selector)
 }
 
 document.querySelectorAll('[data-redact="message"]').forEach((el) => {

@@ -1,8 +1,8 @@
 import ProofUpload from './components/proofupload/proof-upload'
 import { createAppWithProps } from './lib/vue-helper'
 
-function createProofUploadWidget(element) {
-  createAppWithProps(element, ProofUpload).mount(element)
+async function createProofUploadWidget(element) {
+  ;(await createAppWithProps(element, ProofUpload)).mount(element)
 }
 
 const els = document.querySelectorAll('[data-proofupload]')

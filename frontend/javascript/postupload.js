@@ -4,6 +4,6 @@ import PostUpload from './components/postupload/post-upload.vue'
 
 document
   .querySelectorAll('post-upload')
-  .forEach((element) =>
-    createAppWithProps(element, PostUpload).use(store).mount(element)
+  .forEach(async (element) =>
+    (await createAppWithProps(element, PostUpload)).use(store).mount(element)
   )
