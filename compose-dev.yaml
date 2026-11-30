@@ -1,6 +1,7 @@
 services:
   db:
     image: postgis/postgis:18-3.7
+    platform: linux/amd64
     volumes:
       - pg-data:/var/lib/postgresql/
     environment:
