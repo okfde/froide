@@ -910,7 +910,7 @@ wheels = [
 [[package]]
 name = "django-filingcabinet"
 version = "0.0.1"
-source = { git = "https://github.com/okfde/django-filingcabinet.git?rev=main#5f825a21cf276d2e0bf5a703a1b9c5a630a5a44a" }
+source = { git = "https://github.com/okfde/django-filingcabinet.git?rev=main#2492bb294dbe1a01ae9cc8baec4a25aa7f4980ec" }
 dependencies = [
     { name = "celery" },
     { name = "django" },

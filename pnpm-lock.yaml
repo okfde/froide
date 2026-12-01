@@ -180,7 +180,7 @@ importers:
         version: 0.99.0(typescript@5.9.3)
       '@okfde/filingcabinet':
         specifier: github:okfde/django-filingcabinet
-        version: https://codeload.github.com/okfde/django-filingcabinet/tar.gz/5f825a21cf276d2e0bf5a703a1b9c5a630a5a44a(typescript@5.9.3)(worker-loader@3.0.8(webpack@5.94.0(esbuild@0.28.2)(postcss@8.5.28)))
+        version: https://codeload.github.com/okfde/django-filingcabinet/tar.gz/2492bb294dbe1a01ae9cc8baec4a25aa7f4980ec(typescript@5.9.3)(worker-loader@3.0.8(webpack@5.94.0(esbuild@0.28.2)(postcss@8.5.28)))
       '@panzoom/panzoom':
         specifier: ^4.6.2
         version: 4.6.2
@@ -609,8 +609,8 @@ packages:
       prettier: ^3.5.3
       prettier-config-standard: ^7.0.0
 
-  '@okfde/filingcabinet@https://codeload.github.com/okfde/django-filingcabinet/tar.gz/5f825a21cf276d2e0bf5a703a1b9c5a630a5a44a':
-    resolution: {gitHosted: true, integrity: sha512-ACblyxpvMX4w5Io3FxmWur0i3a9+qMwOruMednlxjER3qkXdNWtKWyi55dXnhUt7IaHHVN9TNdgpKraunHbyew==, tarball: https://codeload.github.com/okfde/django-filingcabinet/tar.gz/5f825a21cf276d2e0bf5a703a1b9c5a630a5a44a}
+  '@okfde/filingcabinet@https://codeload.github.com/okfde/django-filingcabinet/tar.gz/2492bb294dbe1a01ae9cc8baec4a25aa7f4980ec':
+    resolution: {gitHosted: true, integrity: sha512-xYvkfmiftfjC2fHpg2Jyb8Z/Cm+EkL4Mc17pTpHl0nGuxxLqXV8fKwbbf60fYci+L5O5r7NDzMLJCzkQSTOuDQ==, tarball: https://codeload.github.com/okfde/django-filingcabinet/tar.gz/2492bb294dbe1a01ae9cc8baec4a25aa7f4980ec}
     version: 0.0.4
 
   '@panzoom/panzoom@4.6.2':
@@ -2907,7 +2907,7 @@ snapshots:
       - typescript
       - vue-eslint-parser
 
-  '@okfde/filingcabinet@https://codeload.github.com/okfde/django-filingcabinet/tar.gz/5f825a21cf276d2e0bf5a703a1b9c5a630a5a44a(typescript@5.9.3)(worker-loader@3.0.8(webpack@5.94.0(esbuild@0.28.2)(postcss@8.5.28)))':
+  '@okfde/filingcabinet@https://codeload.github.com/okfde/django-filingcabinet/tar.gz/2492bb294dbe1a01ae9cc8baec4a25aa7f4980ec(typescript@5.9.3)(worker-loader@3.0.8(webpack@5.94.0(esbuild@0.28.2)(postcss@8.5.28)))':
     dependencies:
       '@popperjs/core': 2.11.8
       bootstrap: 5.3.8(@popperjs/core@2.11.8)
