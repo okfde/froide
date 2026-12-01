@@ -9,6 +9,8 @@ register = template.Library()
 
 @register.simple_tag(takes_context=True)
 def get_breadcrumbs(context, view=None):
+    if "breadcrumbs" in context:
+        return Breadcrumbs(items=context["breadcrumbs"])
     return Breadcrumbs.from_view(view, context)
 
 
