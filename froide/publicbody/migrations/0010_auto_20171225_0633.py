@@ -17,7 +17,7 @@ def create_categories(apps, schema_editor):
         if tpb.tag.slug in categories:
             category = categories[tpb.tag.slug]
         else:
-            category = Category.add_root(
+            category = Category.objects.add_root(
                 name=tpb.tag.name, slug=tpb.tag.slug, is_topic=tpb.tag.is_topic
             )
             categories[tpb.tag.slug] = category

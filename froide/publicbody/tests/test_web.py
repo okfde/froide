@@ -124,7 +124,7 @@ class PublicBodyTest(TestCase):
             source_reference=source_reference,
         )
         georegion_identifier = "01234"
-        region = GeoRegion.add_root(
+        region = GeoRegion.objects.add_root(
             name="Region 1",
             slug="region-1",
             kind="district",
