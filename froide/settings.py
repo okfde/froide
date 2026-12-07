@@ -723,10 +723,6 @@ class Dev(Base):
 
 
 class TestBase(Base):
-    INSTALLED_APPS = values.ListValue(
-        Base.INSTALLED_APPS.default + ["django_extended_makemessages"]
-    )
-
     DEBUG = False
 
     PASSWORD_HASHERS = [
