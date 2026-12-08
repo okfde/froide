@@ -61,7 +61,7 @@
                             <li class="list-inline-item">
                                 <a class="btn btn-link"
                                    href="{% url 'admin:foirequest_foirequest_change' object.id %}">
-                                    <i class="fa fa-cog"></i>
+                                    <i class="fa fa-cog" aria-hidden="true"></i>
                                     {% trans "Admin" %}
                                 </a>
                             </li>
@@ -71,7 +71,7 @@
                                 <li class="list-inline-item">
                                     <a class="btn btn-link"
                                        href="{% url 'problem-user' pk=object.user.pk %}?request={{ object.id }}">
-                                        <i class="fa fa-id-card-o"></i>
+                                        <i class="fa fa-id-card-o" aria-hidden="true"></i>
                                         {% trans "Account details" %}
                                     </a>
                                 </li>
