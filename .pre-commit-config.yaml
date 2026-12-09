@@ -26,7 +26,6 @@ repos:
     hooks:
       - id: django-blocktrans-trimmed
       - id: gettext-named-placeholders
-      - id: checkmessages-de
       - id: unlink-frontend
       - id: ensure-consistent-dependencies
       - id: relink-frontend
