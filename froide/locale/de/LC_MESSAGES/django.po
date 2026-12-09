@@ -16,13 +16,15 @@ msgstr ""
 "Project-Id-Version: froide\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-09 09:51+0200\n"
-"PO-Revision-Date: 2026-08-10 17:46+0100\n"
-"Last-Translator: krmax44 <github@krmax44.de>\n"
+"PO-Revision-Date: 2026-12-09 16:18+0000\n"
 "PO-Revision-Date: 2026-11-23 12:29+0100\n"
+"Last-Translator: krmax44 <github@krmax44.de>\n"
+"Language-Team: \n"
+"Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.10\n"
 
 #: froide/foirequest/templates/foirequest/emails/dummy_mail_end.txt
@@ -1198,6 +1200,10 @@ msgstr "Aktion"
 #: froide/campaign/templates/campaign/request_banner.html
 msgid "Campaign banner"
 msgstr "Kampagnenbanner"
+
+#: froide/foirequest/models/request.py
+msgid "Can manage requests"
+msgstr "Kann Anfragen managen"
 
 #: froide/foirequest/models/request.py
 msgid "Can mark as not FOI"
