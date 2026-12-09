@@ -432,6 +432,7 @@ class FoiRequest(models.Model):
             ("mark_not_foi", _("Can mark as not FOI")),
             ("moderate", _("Can moderate requests")),
             ("moderate_pii", _("Can moderate personal information")),
+            ("manage", _("Can manage requests")),
         )
 
     # Custom Signals
