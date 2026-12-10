@@ -23,7 +23,7 @@
                                data-bs-toggle="collapse"
                                aria-expanded="false"
                                aria-controls="change-pb-{{ message.id }}">
-                                <i class="fa fa-edit"></i>
+                                <i class="fa fa-edit" aria-hidden="true"></i>
                                 <span class="visually-hidden">{% trans "change" %}</span>
                             </a>
                         </span>
@@ -134,7 +134,7 @@
                            data-bs-toggle="collapse"
                            aria-expanded="false"
                            aria-controls="change-pb-{{ message.id }}">
-                            <i class="fa fa-edit"></i>
+                            <i class="fa fa-edit" aria-hidden="true"></i>
                             <span class="visually-hidden">{% trans "change" %}</span>
                         </a>
                     </span>
@@ -168,16 +168,16 @@
             {% if delivery_status %}
                 {% if message.status %}—{% endif %}
                 {% if delivery_status.is_sent %}
-                    <i class="fa fa-check-circle-o"></i>
+                    <i class="fa fa-check-circle-o" aria-hidden="true"></i>
                     {% blocktrans with kind=message.get_kind_display %}{{ kind }} was sent successfully.{% endblocktrans %}
                 {% elif delivery_status.is_pending %}
-                    <i class="fa fa-clock-o"></i>
+                    <i class="fa fa-clock-o" aria-hidden="true"></i>
                     {% blocktrans with kind=message.get_kind_display %}{{ kind }} delivery is ongoing...{% endblocktrans %}
                 {% elif delivery_status.is_failed %}
-                    <i class="fa fa-ban"></i>
+                    <i class="fa fa-ban" aria-hidden="true"></i>
                     {% blocktrans with kind=message.get_kind_display %}{{ kind }} delivery has failed.{% endblocktrans %}
                 {% else %}
-                    <i class="fa fa-circle-o"></i>
+                    <i class="fa fa-circle-o" aria-hidden="true"></i>
                     {% blocktrans with kind=message.get_kind_display %}{{ kind }} delivery status is unknown.{% endblocktrans %}
                 {% endif %}
                 {% if object|can_read_foirequest_authenticated:request %}
@@ -188,7 +188,7 @@
                        aria-controls="{{ message.get_html_id }}-deliverylog">
                         <span data-bs-toggle="tooltip"
                               title="{% trans "Show technical delivery log" %}">
-                            <i class="fa fa-info-circle"></i>
+                            <i class="fa fa-info-circle" aria-hidden="true"></i>
                             <span class="visually-hidden">{% trans "Show technical delivery log" %}</span>
                         </span>
                     </a><pre id="{{ message.get_html_id }}-deliverylog"
@@ -203,7 +203,7 @@
                    aria-controls="{{ message.get_html_id }}-authenticity">
                     <span data-bs-toggle="tooltip"
                           title="{% trans "Show mail authenticity information" %}">
-                        <i class="fa fa-id-badge"></i>
+                        <i class="fa fa-id-badge" aria-hidden="true"></i>
                         <span class="visually-hidden">{% translate "Show mail authenticity information" %}</span>
                     </span>
                 </a>
@@ -224,14 +224,14 @@
                 <ul>
                     <li>
                         <a href="{% url 'foirequest-download_message_pdf' slug=object.slug message_id=message.id %}">
-                            <i class="fa fa-file-pdf-o"></i>
+                            <i class="fa fa-file-pdf-o" aria-hidden="true"></i>
                             {% translate "Download as PDF" %}
                         </a>
                     </li>
                     {% if message.attachments %}
                         <li>
                             <a href="{% url 'foirequest-download_message_package' slug=object.slug message_id=message.id %}">
-                                <i class="fa fa-file-zip-o"></i>
+                                <i class="fa fa-file-zip-o" aria-hidden="true"></i>
                                 {% translate "Download with attachments" %}
                             </a>
                         </li>
@@ -240,7 +240,7 @@
                         {% if not message.is_response %}
                             <li>
                                 <a href="{% url 'foirequest-download_message_letter_pdf' slug=object.slug message_id=message.id %}">
-                                    <i class="fa fa-sticky-note-o"></i>
+                                    <i class="fa fa-sticky-note-o" aria-hidden="true"></i>
                                     {% translate "Download as PDF letter" %}
                                 </a>
                             </li>
@@ -248,7 +248,7 @@
                         {% if message.can_get_original_from_imap %}
                             <li>
                                 <a href="{% url 'foirequest-download_original_email' slug=object.slug message_id=message.id %}">
-                                    <i class="fa fa-download"></i>
+                                    <i class="fa fa-download" aria-hidden="true"></i>
                                     {% translate "Download original email" %}
                                 </a>
                             </li>
