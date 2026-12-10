@@ -1256,10 +1256,7 @@ class DeliveryStatusAdmin(admin.ModelAdmin):
     raw_id_fields = ("message",)
     date_hierarchy = "last_update"
     list_display = ("message", "status", "last_update", "retry_count")
-    list_filter = (
-        "status",
-        ("message", ForeignKeyFilter),
-    )
+    list_filter = ("status", ("message", ForeignKeyFilter), "message__kind")
 
     def get_queryset(self, request):
         qs = super().get_queryset(request)
