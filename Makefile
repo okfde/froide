@@ -1,5 +1,3 @@
-export DJANGO_SETTINGS_MODULE=froide.settings
-export DJANGO_CONFIGURATION=Dev
 export PYTHONWARNINGS=default
 
 RUN = uv run --no-sync
