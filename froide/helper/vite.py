@@ -2,10 +2,11 @@ import json
 import logging
 from pathlib import Path
 
-from django.utils.safestring import mark_safe
+from django import forms
 from django.utils.translation import get_language
 
 from django_vite.core.asset_loader import (
+    DEFAULT_APP_NAME,
     DjangoViteAppClient,
     DjangoViteAssetLoader,
     ManifestClient,
@@ -110,20 +111,19 @@ class ViteDevAppClient(DjangoViteAppClient):
             return super().get_dev_server_url(path)
 
 
-class ViteMedia:
+# TODO: django's Media class is quite ancient and does not support preload tags
+class ViteMedia(forms.Media):
     def __init__(self, vite_asset: str):
         self.vite_asset = vite_asset
+        manifest = (
+            DjangoViteAssetLoader.instance()._get_app_client(DEFAULT_APP_NAME).manifest
+        )
+
+        entry = manifest.get(vite_asset)
+        super().__init__(None, js=[entry.file], css={"all": entry.css or []})
 
     def __repr__(self) -> str:
         return f"Vite Asset ({self.vite_asset})"
-
-    def __str__(self):
-        return self.render()
-
-    def render(self):
-        return mark_safe(
-            DjangoViteAssetLoader.instance().generate_vite_asset(self.vite_asset)
-        )
 
 
 class ViteWidget:
