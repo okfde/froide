@@ -48,6 +48,7 @@ class Base(Configuration):
             "django_celery_beat",
             "mfa",
             "easy_thumbnails",
+            "django_vite",
             # local
             "froide.foirequest",
             "froide.follow",
@@ -165,13 +166,14 @@ class Base(Configuration):
     STATIC_ROOT = values.Value(BASE_DIR / "public")
 
     FRONTEND_BUILD_DIR = BASE_DIR / "build"
-    FRONTEND_SERVER_URL = "http://localhost:5173/static/"
 
-    @property
-    def FRONTEND_DEBUG(self):
-        return self.DEBUG
-
-    # Additional locations of static files
+    DJANGO_VITE = {
+        "default": {
+            "dev_mode": False,
+            "manifest_path": FRONTEND_BUILD_DIR / "manifest.json",
+            "app_client_class": "froide.helper.vite.FroideViteAppClient",
+        },
+    }
 
     @property
     def STATICFILES_DIRS(self):
@@ -720,6 +722,14 @@ class Dev(Base):
     INSTALLED_APPS = values.ListValue(
         Base.INSTALLED_APPS.default + ["django_extended_makemessages"]
     )
+
+    DJANGO_VITE = {
+        "default": {
+            "dev_mode": True,
+            "manifest_path": Base.FRONTEND_BUILD_DIR / "manifest.dev.json",
+            "app_client_class": "froide.helper.vite.ViteDevAppClient",
+        }
+    }
 
 
 class TestBase(Base):

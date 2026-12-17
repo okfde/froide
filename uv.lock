@@ -1084,6 +1084,18 @@ wheels = [
 ]
 
 [[package]]
+name = "django-vite"
+version = "3.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "django" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/51/42/7c7a8b97f56468705bcd37cdd382b4d001c53890d04a9283ce2f151a01e6/django_vite-3.2.0.tar.gz", hash = "sha256:fdb96b3f4307466d1edd1c19a79cf7dbfabb1a7827c5cb2991d9a6aae528c9db", size = 23515, upload-time = "2026-09-14T12:09:44.277Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0a/0b/48e0b6c1c9c107da9039d0997e0ae283682da56ee2bee04eca1342f2c508/django_vite-3.2.0-py3-none-any.whl", hash = "sha256:0e3a6a36674b2a27d94d5ace469d871cab1c1da0d69067daca4f4ab4aa44cc04", size = 20244, upload-time = "2026-09-14T12:09:43.225Z" },
+]
+
+[[package]]
 name = "djangorestframework"
 version = "3.18.1"
 source = { registry = "https://pypi.org/simple" }
@@ -1469,6 +1481,7 @@ dependencies = [
     { name = "django-storages" },
     { name = "django-taggit" },
     { name = "django-treebeard" },
+    { name = "django-vite" },
     { name = "djangorestframework" },
     { name = "djangorestframework-csv" },
     { name = "djangorestframework-jsonp" },
@@ -1562,6 +1575,7 @@ requires-dist = [
     { name = "django-storages" },
     { name = "django-taggit", specifier = ">=6.1.0" },
     { name = "django-treebeard", specifier = ">=5" },
+    { name = "django-vite", specifier = ">=3.2.0" },
     { name = "djangorestframework", specifier = ">=3.16.0" },
     { name = "djangorestframework-csv" },
     { name = "djangorestframework-jsonp" },
