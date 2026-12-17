@@ -1,4 +1,5 @@
 import json
+import logging
 from pathlib import Path
 
 from django.utils.safestring import mark_safe
@@ -16,6 +17,8 @@ from django_vite.core.exceptions import (
 )
 from django_vite.core.tag_generator import TagGenerator
 
+logger = logging.getLogger(__name__)
+
 
 class TranslationManifestClient:
     def __init__(self, translations_path: Path) -> None:
@@ -26,7 +29,7 @@ class TranslationManifestClient:
         try:
             with open(self.translations_path) as translations_file:
                 self.translations = json.load(translations_file)
-        except (IOError, json.JSONDecodeError) as e:
+        except (IOError, FileNotFoundError, json.JSONDecodeError) as e:
             raise DjangoViteManifestError(
                 "Could not parse translations manifest"
             ) from e
@@ -83,11 +86,16 @@ class ViteDevManifestClient(ManifestClient):
         # transform dev manifest (https://github.com/owlsdepartment/vite-plugin-dev-manifest)
         # into production-like manifest
 
-        with open(self.manifest_path) as manifest_file:
-            dev_manifest = json.load(manifest_file)
+        try:
+            with open(self.manifest_path) as manifest_file:
+                dev_manifest = json.load(manifest_file)
 
-        for name, path in dev_manifest["inputs"].items():
-            self._entries[name] = ManifestEntry(file=path, name=name)
+                for name, path in dev_manifest["inputs"].items():
+                    self._entries[name] = ManifestEntry(file=path, name=name)
+        except (IOError, FileNotFoundError, json.JSONDecodeError):
+            logger.warning(
+                "Could not load Vite dev manifest. Is the devserver running?"
+            )
 
 
 class ViteDevAppClient(DjangoViteAppClient):
