@@ -1,7 +1,7 @@
 {% extends "foirequest/base.html" %}
 {% load i18n %}
 {% load static %}
-{% load frontendbuild %}
+{% load django_vite %}
 {% block title %}
     {% blocktrans with title=foirequest.title %}Manage attachments for “{{ title }}”{% endblocktrans %}
 {% endblock %}
@@ -72,5 +72,5 @@
             <a href="{{ message.get_absolute_url }}" class="btn btn-secondary">{% trans "Return to message" %}</a>
         </p>
     </div>
-    {% addfrontendbuild "docupload.js" %}
+    {% vite_asset "docupload" %}
 {% endblock %}

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% load static %}
-{% load frontendbuild %}
+{% load django_vite %}
 {% load form_helper %}
 {% block navbar %}
     {% include "header_reduced.html" %}
@@ -20,5 +20,5 @@
 {% endblock %}
 {% block scripts %}
     {{ block.super }}
-    {% addfrontendbuild "document.js" %}
+    {% vite_asset "document" %}
 {% endblock %}

@@ -4,8 +4,7 @@ from django import forms
 from django.urls import reverse
 
 from froide.helper.content_urls import get_content_url
-from froide.helper.templatetags.frontendbuild import get_frontend_files
-from froide.helper.widgets import JSModulePath
+from froide.helper.vite import ViteWidget
 
 
 def get_widget_context():
@@ -19,17 +18,10 @@ def get_widget_context():
     }
 
 
-class PublicBodySelect(forms.Widget):
+class PublicBodySelect(forms.Widget, ViteWidget):
     input_type = "text"
     template_name = "publicbody/_chooser.html"
-
-    @property
-    def media(self):
-        build_info = get_frontend_files("publicbody.js")
-        return forms.Media(
-            css={"all": build_info["css"]},
-            js=[JSModulePath(src) for src in build_info["js"]],
-        )
+    vite_asset = "publicbody"
 
     def set_initial_object(self, obj):
         self.object = obj

@@ -1,2 +1,2 @@
-{% load frontendbuild %}
-{% addfrontendbuild entry_point %}
+{% load django_vite %}
+{% vite_asset entry_point|cut:".js" %}

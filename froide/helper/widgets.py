@@ -11,7 +11,7 @@ from django_filters.widgets import RangeWidget
 from taggit.forms import TagWidget
 from taggit.utils import parse_tags
 
-from froide.helper.templatetags.frontendbuild import get_frontend_files
+from froide.helper.vite import ViteWidget
 
 
 class BootstrapWidgetMixin:
@@ -101,10 +101,11 @@ class JSModulePath:
         )
 
 
-class AutocompleteMixin:
+class AutocompleteMixin(ViteWidget):
     template_name = "helper/forms/widgets/tag_autocomplete.html"
     max_item_count = -1
     use_tags = False
+    vite_asset = "tagautocomplete"
 
     def __init__(self, *args, **kwargs) -> None:
         self.autocomplete_url: Optional[str] = kwargs.pop("autocomplete_url", None)
@@ -113,14 +114,6 @@ class AutocompleteMixin:
         self.max_item_count: int = kwargs.pop("max_item_count", self.max_item_count)
         self.model: int = kwargs.pop("model", None)
         super().__init__(*args, **kwargs)
-
-    @property
-    def media(self):
-        build_info = get_frontend_files("tagautocomplete.js")
-        return forms.Media(
-            css={"all": build_info["css"]},
-            js=[JSModulePath(src) for src in build_info["js"]],
-        )
 
     def get_context(self, name, value, attrs):
         ctx = super().get_context(name, value, attrs)

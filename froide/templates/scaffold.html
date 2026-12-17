@@ -16,6 +16,9 @@
             {% endblock %}
         - {{ SITE_NAME }}</title>
         {% block header_font %}{% endblock %}
+        {% block scripts %}{% endblock %}
+        {% render_block "js" %}
+        {% block below_scripts %}{% endblock %}
         {% block css %}
             {% block extra_css %}{% endblock %}
         {% endblock %}
@@ -31,8 +34,5 @@
           {% block body_extra_attributes %}{% endblock %}>
         {% block body_tag %}{% endblock %}
         {% block extra_footer %}{% endblock %}
-        {% block scripts %}{% endblock %}
-        {% render_block "js" %}
-        {% block below_scripts %}{% endblock %}
     </body>
 </html>

@@ -1,7 +1,12 @@
 {% extends "scaffold.html" %}
 {% load i18n %}
 {% load static %}
-{% load frontendbuild %}
+{% load django_vite %}
+{% block scripts %}
+    {% vite_hmr_client %}
+    {% vite_asset "main" %}
+    {{ block.super }}
+{% endblock %}
 {% block body_tag %}
     {% block above_footer %}
         {% block skip_link %}
@@ -36,8 +41,3 @@
         {% include "footer.html" %}
     {% endblock %}
 {% endblock body_tag %}
-{% block scripts %}
-    {% renderfrontendhmr %}
-    {% addfrontendbuild "main.js" %}
-    {{ block.super }}
-{% endblock %}

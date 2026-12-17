@@ -1,8 +1,9 @@
 {% extends "admin/base_site.html" %}
 {% load i18n %}
-{% load frontendbuild %}
+{% load django_vite %}
 {% block extrahead %}
-    {{ block.super }}{% renderfrontendhmr %}
+    {{ block.super }}
+    {% vite_hmr_client %}
 {% endblock %}
 {% block branding %}
     {% blocktrans with site_name=SITE_NAME %}{{ site_name }} admin{% endblocktrans %}

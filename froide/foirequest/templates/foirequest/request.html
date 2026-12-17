@@ -4,7 +4,7 @@
 {% load searchtags %}
 {% load block_helper %}
 {% load form_helper %}
-{% load frontendbuild %}
+{% load django_vite %}
 {% block title %}
     {% trans "Make a Freedom of Information request" %} - {{ SITE_NAME }}
 {% endblock %}
@@ -16,6 +16,10 @@
 {% endblock %}
 {% block messages %}
 {% endblock messages %}
+{% block scripts %}
+    {{ block.super }}
+    {% vite_asset "makerequest" %}
+{% endblock scripts %}
 {% block body %}
     {% block before_form %}{% endblock %}
     <form method="post"
@@ -138,5 +142,4 @@
         </div>
     </noscript>
     {% block after_form %}{% endblock %}
-    {% addfrontendbuild "makerequest.js" %}
 {% endblock %}

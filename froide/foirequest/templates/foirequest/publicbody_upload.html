@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% load static %}
-{% load frontendbuild %}
+{% load django_vite %}
 {% block extra_head %}<meta name="robots" content="noindex" />{% endblock %}
 {% block navbar %}
     {% include "header_minimal.html" %}
@@ -74,5 +74,5 @@
 {% endblock %}
 {% block scripts %}
     {{ block.super }}
-    {% addfrontendbuild "publicbodyupload.js" %}
+    {% vite_asset "publicbodyupload" %}
 {% endblock %}
