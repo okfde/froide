@@ -1,20 +1,12 @@
 from django import forms
 
-from froide.helper.templatetags.frontendbuild import get_frontend_files
-from froide.helper.widgets import JSModulePath
+from froide.helper.vite import ViteWidget
 
 
-class ProofImageWidget(forms.widgets.FileInput):
+class ProofImageWidget(forms.widgets.FileInput, ViteWidget):
     input_type = "file"
     template_name = "proof/widget.html"
-
-    @property
-    def media(self):
-        build_info = get_frontend_files("proofupload.js")
-        return forms.Media(
-            css={"all": build_info["css"]},
-            js=[JSModulePath(src) for src in build_info["js"]],
-        )
+    vite_asset = "proofupload"
 
     def get_context(self, name, value=None, attrs=None):
         context = super().get_context(name, value, attrs)

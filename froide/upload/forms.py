@@ -5,8 +5,7 @@ from django.conf import settings
 from django.urls import reverse
 from django.utils.translation import gettext as _
 
-from froide.helper.templatetags.frontendbuild import get_frontend_files
-from froide.helper.widgets import JSModulePath
+from froide.helper.vite import ViteWidget
 
 
 def get_uppy_i18n():
@@ -140,21 +139,14 @@ def get_widget_context():
     }
 
 
-class FileUploader(forms.widgets.Input):
+class FileUploader(forms.widgets.Input, ViteWidget):
     input_type = "text"
     template_name = "upload/widgets/file_uploader.html"
+    vite_asset = "fileuploader"
 
     def __init__(self, allowed_file_types=None, *args, **kwargs):
         self.allowed_file_types = allowed_file_types
         super().__init__(*args, **kwargs)
-
-    @property
-    def media(self):
-        build_info = get_frontend_files("fileuploader.js")
-        return forms.Media(
-            css={"all": build_info["css"]},
-            js=[JSModulePath(src) for src in build_info["js"]],
-        )
 
     def value_from_datadict(self, data, files, name):
         return data.getlist(name)
