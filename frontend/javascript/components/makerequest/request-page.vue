@@ -880,6 +880,7 @@ export default {
 
       this.fetchError = null
       this.submitting = true
+      const redirecting = { redirecting: true }
       const form = document.forms.make_request
       const fd = new FormData(form)
       fetch(form.action, {
@@ -890,10 +891,13 @@ export default {
         .then((resp) => {
           if (resp.ok) {
             if (resp.redirected && resp.url) {
-              // success: purge & redirect
+              // success: purge & redirect.
+              // Leave `submitting` true. Clearing it here lets the browser
+              // show a stay-or-leave prompt after the POST has already
+              // succeeded, and Stay then allows a second submit.
               this.purgeStorage()
               document.location.href = resp.url
-              return
+              return redirecting
             }
             console.error(resp)
             throw new Error('unexpected success response')
@@ -906,6 +910,9 @@ export default {
           throw new Error(`${resp.status} ${resp.statusText}`)
         })
         .then((resp) => {
+          if (resp === redirecting) {
+            return
+          }
           // ...frontend will display/handle them
           this.fetchedForms = resp
           this.submitting = false
