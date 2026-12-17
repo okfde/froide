@@ -6,7 +6,7 @@
 {% load team_tags %}
 {% load form_helper %}
 {% load block_helper %}
-{% load frontendbuild %}
+{% load django_vite %}
 {% load humanize %}
 {% block title %}{{ object.title }}{% endblock %}
 {% block metadescription %}{{ object.get_description }}{% endblock %}
@@ -83,7 +83,7 @@
 {% block scripts %}
     {{ block.super }}
     {% if object|can_write_foirequest:request or object|can_moderate_foirequest:request %}
-        {% addfrontendbuild "tagautocomplete.js" %}
+        {% vite_asset "tagautocomplete" %}
         {% if foirequest_requestpage_tour %}
             {% addtoblock "js" %}
             {{ foirequest_requestpage_tour|json_script:"foirequest_requestpage_tour" }}
@@ -94,8 +94,8 @@
         {{ foirequest_messagereceived_tour|json_script:"foirequest_messagereceived_tour" }}
     {% endaddtoblock %}
 {% endif %}
-{% addfrontendbuild "publicbody.js" %}
-{% addfrontendbuild "messageredaction.js" %}
+{% vite_asset "publicbody" %}
+{% vite_asset "messageredaction" %}
 {% endif %}
-{% addfrontendbuild "request.js" %}
+{% vite_asset "request" %}
 {% endblock %}

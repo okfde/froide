@@ -1,7 +1,7 @@
 {% extends "foirequest/base_wide.html" %}
 {% load i18n %}
 {% load static %}
-{% load frontendbuild %}
+{% load django_vite %}
 {% load block_helper %}
 {% block title %}
     {% blocktrans with name=attachment.name %}Redacting attachment {{ name }}{% endblocktrans %}
@@ -45,7 +45,7 @@
 {% endblock %}
 {% block scripts %}
     {{ block.super }}
-    {% addfrontendbuild "redact.js" %}
+    {% vite_asset "redact" %}
     {% if not attachment.file %}
         {% addtoblock "css" %}
         {# djlint:off H052 #}

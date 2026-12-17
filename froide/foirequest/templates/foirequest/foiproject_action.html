@@ -1,7 +1,7 @@
 {% extends "foirequest/base.html" %}
 {% load i18n %}
 {% load form_helper %}
-{% load frontendbuild %}
+{% load django_vite %}
 {% block title %}
     {{ object.title }}
 {% endblock title %}
@@ -33,5 +33,5 @@
         {% endblock app_form %}
         <button type="submit" class="btn btn-primary">{{ action.button }}</button>
     </form>
-    {% addfrontendbuild "request.js" %}
+    {% vite_asset "request" %}
 {% endblock app_body %}

@@ -1,7 +1,7 @@
 {% extends "scaffold.html" %}
 {% load i18n %}
 {% load static %}
-{% load frontendbuild %}
+{% load django_vite %}
 {% block body_tag %}
     <main class="main" id="main">
         {% include "snippets/messages.html" %}
@@ -14,6 +14,6 @@
     {% block extra_footer %}{% endblock %}
 {% endblock body_tag %}
 {% block scripts %}
-    {% addfrontendbuild "main.js" %}
+    {% vite_asset "main" %}
     {{ block.super }}
 {% endblock %}
