@@ -18,6 +18,7 @@ Required system tools:
 - [uv](https://docs.astral.sh/uv/)
 - [pnpm](https://pnpm.io/)
 - [prek](https://prek.j178.dev)
+- [PostgreSQL client](https://www.postgresql.org/docs/current/app-psql.html) (`psql`). `manage.py dbshell` opens the database with `psql`, so the client has to be on your `PATH` even when the server itself is running in Docker.
 
 Required system libraries:
 
