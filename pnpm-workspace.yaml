@@ -2,3 +2,5 @@ allowBuilds:
   '@parcel/watcher': false
   esbuild: false
   exifreader: false
+minimumReleaseAgeExclude:
+  - '@vuepo/core@0.1.2'

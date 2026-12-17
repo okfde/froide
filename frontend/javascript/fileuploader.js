@@ -4,9 +4,9 @@ import { SET_CONFIG } from './store/mutation_types'
 
 import FileUploader from './components/upload/file-uploader.vue'
 
-function createFileUploader(element) {
+async function createFileUploader(element) {
   store.commit(SET_CONFIG)
-  createAppWithProps(element, FileUploader).use(store).mount(element)
+  ;(await createAppWithProps(element, FileUploader)).use(store).mount(element)
 }
 
 const els = document.querySelectorAll('.file-uploader')

@@ -13,7 +13,7 @@ repos:
         language: node
         files: \.(js|ts|vue)?$
         entry: pnpm lint
-        args: [--no-warn-ignored]
+        args: [--no-warn-ignored, --fix]
 
   - repo: https://github.com/Riverside-Healthcare/djLint
     rev: v1.54.0

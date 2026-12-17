@@ -5,9 +5,11 @@ import { createAppWithProps } from './lib/vue-helper'
 
 import PublicbodyChooser from './components/publicbody/publicbody-chooser'
 
-function createPublicbodyChooser(element) {
+async function createPublicbodyChooser(element) {
   store.commit(SET_CONFIG)
-  createAppWithProps(element, PublicbodyChooser).use(store).mount(element)
+  ;(await createAppWithProps(element, PublicbodyChooser))
+    .use(store)
+    .mount(element)
 }
 
 const els = document.querySelectorAll('.publicbody-chooser')

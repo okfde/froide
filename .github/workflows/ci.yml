@@ -43,6 +43,7 @@ jobs:
         run: |
           make checkmessagesde
           git diff --exit-code -- '**/django.po'
+          pnpm vuepo check
       - name: Build frontend
         run: pnpm run build
       - name: Compile translations

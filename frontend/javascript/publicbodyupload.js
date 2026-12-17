@@ -5,9 +5,12 @@ import { createAppWithProps } from './lib/vue-helper'
 
 import PublicbodyUpload from './components/publicbodyupload/publicbody-upload.vue'
 
-function createPublicbodyUpload(element) {
+async function createPublicbodyUpload(element) {
   store.commit(SET_CONFIG)
-  createAppWithProps(element, PublicbodyUpload).use(store).mount(element)
+
+  ;(await createAppWithProps(element, PublicbodyUpload))
+    .use(store)
+    .mount(element)
 }
 
 const els = document.querySelectorAll('.publicbody-upload')
