@@ -41,6 +41,7 @@ export default defineConfig({
         postupload: './frontend/javascript/postupload.js',
         proofupload: './frontend/javascript/proofupload.js',
         publicbody: './frontend/javascript/publicbody.js',
+        publicbody_changes: './frontend/javascript/publicbody_changes.ts',
         publicbodyupload: './frontend/javascript/publicbodyupload.js',
         redact: './frontend/javascript/redact.js',
         request: './frontend/javascript/request.ts',
