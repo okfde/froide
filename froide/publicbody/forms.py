@@ -13,6 +13,7 @@ from taggit.forms import TagField
 from froide.georegion.models import GeoRegion
 from froide.helper.form_utils import JSONMixin
 from froide.helper.text_utils import slugify
+from froide.helper.vite import ViteMedia
 from froide.helper.widgets import (
     AutocompleteMultiWidget,
     BootstrapCheckboxInput,
@@ -223,8 +224,9 @@ class PublicBodyProposalForm(forms.ModelForm):
         ),
     )
 
-    class Media:
-        js = ["js/publicbody_changes.js"]
+    @property
+    def media(self):
+        return super().media + ViteMedia("publicbody_changes")
 
     class Meta:
         model = PublicBody
