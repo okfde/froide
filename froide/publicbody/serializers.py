@@ -246,10 +246,10 @@ class PublicBodyListSerializer(serializers.HyperlinkedModelSerializer):
         view_name="api:publicbody-detail", lookup_field="pk"
     )
     root = serializers.HyperlinkedRelatedField(
-        view_name="api:publicbody-detail", read_only=True
+        view_name="api:publicbody-detail", read_only=True, allow_null=True
     )
     parent = serializers.HyperlinkedRelatedField(
-        view_name="api:publicbody-detail", read_only=True
+        view_name="api:publicbody-detail", read_only=True, allow_null=True
     )
 
     id = serializers.IntegerField(source="pk")
